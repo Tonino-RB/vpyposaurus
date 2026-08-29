@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>vpype Studio</title>
+<link rel="stylesheet" href="style.css?v=2" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <span class="brand-mark">✎</span>
+    <div>
+      <h1>vpype Studio</h1>
+      <p id="health-line" class="muted">connecting…</p>
+    </div>
+  </div>
+  <div class="topbar-actions">
+    <label class="file-btn">
+      Upload SVG
+      <input type="file" id="file-input" accept=".svg,image/svg+xml" hidden />
+    </label>
+    <button id="download-btn" class="btn btn-primary" disabled>Download optimised SVG</button>
+  </div>
+</header>
+
+<main class="layout" id="app-root">
+  <section class="dropzone" id="dropzone">
+    <div class="dropzone-inner">
+      <div class="dropzone-icon">⇪</div>
+      <h2>Drop an SVG here, or click Upload</h2>
+      <p class="muted">Runs entirely on your machine via a local vpype venv. Nothing leaves this browser tab.</p>
+    </div>
+  </section>
+
+  <div class="workspace hidden" id="workspace">
+    <aside class="sidebar">
+      <nav class="tabs" id="tabs"></nav>
+      <div class="tab-panels" id="tab-panels"></div>
+      <div class="sidebar-footer">
+        <button id="reset-btn" class="btn btn-ghost">Reset all</button>
+      </div>
+    </aside>
+
+    <section class="stage">
+      <div class="viewer-toolbar">
+        <div class="segmented" id="view-mode">
+          <button data-value="side" class="active">Side by side</button>
+          <button data-value="overlay">Overlay diff</button>
+        </div>
+        <div class="segmented" id="preview-style">
+          <button data-value="normal" class="active">Normal</button>
+          <button data-value="path_colors">Colour by path</button>
+          <button data-value="pen_up">Show pen-up travel</button>
+        </div>
+        <div class="spacer"></div>
+        <span id="processing-indicator" class="muted small hidden">optimising…</span>
+      </div>
+
+      <div class="viewer" id="viewer-side">
+        <div class="viewer-pane">
+          <div class="viewer-pane-label">Original</div>
+          <div class="svg-frame" id="frame-original"></div>
+        </div>
+        <div class="viewer-pane">
+          <div class="viewer-pane-label">Optimised</div>
+          <div class="svg-frame" id="frame-processed"></div>
+        </div>
+      </div>
+
+      <div class="viewer overlay-viewer hidden" id="viewer-overlay">
+        <div class="svg-frame overlay-frame">
+          <div class="svg-frame overlay-layer" id="frame-overlay-original"></div>
+          <div class="svg-frame overlay-layer" id="frame-overlay-processed"></div>
+        </div>
+        <p class="muted small">Original in grey, optimised in red. Best read with Transform/Layout off, so both share the same coordinate space.</p>
+      </div>
+
+      <div class="panels-row">
+        <div class="panel stats-panel">
+          <h3>Before / After</h3>
+          <table id="stats-table" class="stats-table"></table>
+        </div>
+        <div class="panel log-panel">
+          <h3>What changed <span id="log-count" class="muted small"></span></h3>
+          <div id="stage-log" class="stage-log">
+            <p class="muted small">Enable an optimisation on the left to see its effect here, step by step.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</main>
+
+<div id="toast" class="toast hidden"></div>
+
+<script src="app.js?v=2"></script>
+</body>
+</html>
